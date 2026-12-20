@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ExtrapFG</string>
+    <string name="app_tagline">Zero-Buffer GPU Frame Extrapolation Engine</string>
+    <string name="badge_zero_delay">0 FRAME BUFFER DELAY</string>
+    <string name="badge_native_gles">OpenGL ES 3.0 Native</string>
+
+    <string name="section_modes">Pilih Mode Engine</string>
+    <string name="mode_demo_title">Lab Demo &amp; Benchmark</string>
+    <string name="mode_demo_desc">Adegan 30 FPS sintetis diekstrapolasi langsung ke layar %1$d Hz. Geser layar untuk uji A/B &amp; sentuh untuk tes latensi.</string>
+    <string name="mode_video_title">Pemutar Video Extrapolation</string>
+    <string name="mode_video_desc">Pilih video lokal (24/30 FPS) untuk dijalankan mulus hingga %1$d Hz dengan zero-buffer extrapolation.</string>
+    <string name="mode_overlay_title">Live Screen / Game Overlay</string>
+    <string name="mode_overlay_desc">Tangkap layar game (Android 14+ single-app) dengan overlay tembus sentuh (≤ 80% opasitas Android 12+ agar sentuhan tetap 0 delay).</string>
+    <string name="mode_preview_title">Jendela Preview Melayang</string>
+    <string name="mode_preview_desc">Jendela mini yang aman untuk Android ≤ 13 atau capture seluruh layar agar tidak terjadi pantulan cermin.</string>
+
+    <string name="btn_open_demo">Jalankan Lab Demo</string>
+    <string name="btn_pick_video">Pilih Video Lokal</string>
+    <string name="btn_start_overlay">Mulai Passthrough Overlay</string>
+    <string name="btn_start_preview">Mulai Floating Preview</string>
+    <string name="btn_stop_overlay">Hentikan Overlay Aktif</string>
+    <string name="btn_tuning">Pengaturan &amp; Tuning Shader</string>
+
+    <string name="status_device_hz">Refresh Rate Layar: %1$s</string>
+    <string name="status_android_cap">Catatan Android 12+: Opasitas overlay passthrough dibatasi maks %1$d%% oleh OS agar sentuhan game tetap lolos tanpa terblokir.</string>
+    <string name="status_android_legacy">Android ≤ 11: Mendukung opasitas overlay penuh.</string>
+    <string name="status_single_app_ok">Android 14+ terdeteksi: pilih \"Satu aplikasi\" saat izin layar muncul agar overlay tidak merekam dirinya sendiri.</string>
+
+    <string name="note_physics_title">Transparansi Teknis (Zero-Buffer vs 0.0ms Fisik)</string>
+    <string name="note_physics_body">Full Extrapolation memprediksi frame masa depan hanya dari frame sebelumnya, sehingga memiliki 0 frame buffer delay (berbeda dengan Interpolation yang wajib menahan +1 frame = +16–33 ms lag). Waktu eksekusi fisik GPU/shader tetap sekitar 1–4 ms tergantung chipset.</string>
+
+    <string name="state_fg_on">FG: ON</string>
+    <string name="state_fg_off">FG: OFF</string>
+    <string name="mode_full_short">FULL</string>
+    <string name="mode_interp_short">INTERP +1F</string>
+    <string name="view_final">FINAL</string>
+    <string name="view_split">A/B SPLIT</string>
+    <string name="view_flow">FLOW</string>
+    <string name="view_conf">CONF</string>
+
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_settings">Tuning</string>
+
+    <string name="hint_split_drag">Kiri: Asli • Kanan: Full Extrapolated (geser garis)</string>
+    <string name="hint_split_video">Kiri: Frame Asli • Kanan: Full Extrapolated</string>
+    <string name="telemetry_zero_buf">Buffer Delay: 0 Frame (0 ms queue)</string>
+    <string name="telemetry_interp_buf">Buffer Delay: +1 Frame (+%1$.1f ms lag)</string>
+
+    <string name="settings_title">Tuning Extrapolation Engine</string>
+    <string name="lbl_extrap_mode">Mode Extrapolation</string>
+    <string name="lbl_quality_profile">Profil Kualitas GPU</string>
+    <string name="lbl_kinematic">Model Prediksi Gerak</string>
+    <string name="lbl_debug_view">Mode Visualisasi</string>
+    <string name="lbl_strength">Kekuatan Extrapolation (α): %1$.2f×</string>
+    <string name="lbl_max_alpha">Batas Maksimal α Prediksi: %1$.2f</string>
+    <string name="lbl_search_scale">Radius Pencarian Gerak: %1$d×</string>
+    <string name="lbl_flow_scale">Resolusi Piramida Flow: %1$d%%</string>
+    <string name="lbl_hud_guard">Proteksi HUD / Teks Statis: %1$d%%</string>
+    <string name="lbl_accel_damp">Redaman Akselerasi Kuadratik: %1$d%%</string>
+    <string name="lbl_overlay_opacity">Opasitas Overlay Passthrough: %1$d%%</string>
+    <string name="lbl_scene_cut">Deteksi Scene-Cut Otomatis (GPU)</string>
+    <string name="lbl_show_hud">Tampilkan Telemetry HUD</string>
+    <string name="lbl_target_hz">Target Refresh Rate</string>
+
+    <string name="opt_adaptive_full">Full Adaptive (Zero-Buffer)</string>
+    <string name="opt_fixed_2x">2× Extrapolation</string>
+    <string name="opt_fixed_3x">3× Extrapolation</string>
+    <string name="opt_fixed_4x">4× Extrapolation</string>
+    <string name="opt_compare_interp">Compare: Interpolation (+1F Lag)</string>
+
+    <string name="opt_q_ultra">Ultra-Low Latency (1/8+1/4)</string>
+    <string name="opt_q_balanced">Balanced (3-Level Pyramid)</string>
+    <string name="opt_q_sharp">Sharp Quality (+CAS Sharpen)</string>
+
+    <string name="opt_kin_linear">Linear Velocity</string>
+    <string name="opt_kin_quad">Quadratic Acceleration</string>
+
+    <string name="opt_hz_auto">Auto (Max Hz)</string>
+
+    <string name="btn_reset_defaults">Reset Default</string>
+    <string name="toast_saved">Pengaturan disimpan</string>
+    <string name="toast_overlay_perm">Izinkan \"Tampilkan di atas aplikasi lain\" terlebih dahulu.</string>
+    <string name="err_projection_failed">Gagal memulai tangkapan layar</string>
+    <string name="err_no_video">Tidak bisa membuka file video</string>
+
+    <string name="notif_channel_name">ExtrapFG Live Engine</string>
+    <string name="notif_channel_desc">Notifikasi aktif untuk layanan Frame Extrapolation</string>
+    <string name="notif_title">ExtrapFG Aktif</string>
+    <string name="notif_text">Full Extrapolation berjalan (0 Frame Buffer Delay)</string>
+</resources>

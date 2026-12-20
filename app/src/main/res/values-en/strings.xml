@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ExtrapFG</string>
+    <string name="app_tagline">Zero-Buffer GPU Frame Extrapolation Engine</string>
+    <string name="badge_zero_delay">0 FRAME BUFFER DELAY</string>
+    <string name="badge_native_gles">OpenGL ES 3.0 Native</string>
+
+    <string name="section_modes">Select Engine Mode</string>
+    <string name="mode_demo_title">Demo &amp; Benchmark Lab</string>
+    <string name="mode_demo_desc">Synthetic 30 FPS scene extrapolated live to %1$d Hz. Drag split divider or touch to test zero-buffer latency.</string>
+    <string name="mode_video_title">Video Extrapolation Player</string>
+    <string name="mode_video_desc">Pick any local video (24/30 FPS) and play extrapolated up to %1$d Hz in real time.</string>
+    <string name="mode_overlay_title">Live Screen / Game Overlay</string>
+    <string name="mode_overlay_desc">Capture game window (Android 14+ single-app) with touch-passthrough overlay (≤ 80% opacity on Android 12+).</string>
+    <string name="mode_preview_title">Floating Preview Window</string>
+    <string name="mode_preview_desc">Safe mini preview window for Android ≤ 13 or entire-screen capture without mirror feedback.</string>
+
+    <string name="btn_open_demo">Launch Demo Lab</string>
+    <string name="btn_pick_video">Pick Local Video</string>
+    <string name="btn_start_overlay">Start Passthrough Overlay</string>
+    <string name="btn_start_preview">Start Floating Preview</string>
+    <string name="btn_stop_overlay">Stop Active Overlay</string>
+    <string name="btn_tuning">Shader Tuning &amp; Settings</string>
+
+    <string name="status_device_hz">Display Refresh Rates: %1$s</string>
+    <string name="status_android_cap">Android 12+ note: Passthrough overlay opacity is capped at max %1$d%% by the OS so game touches pass through unblocked.</string>
+    <string name="status_android_legacy">Android ≤ 11: Full overlay opacity supported.</string>
+    <string name="status_single_app_ok">Android 14+ detected: select \"A single app\" in the capture prompt to avoid overlay self-capture.</string>
+
+    <string name="note_physics_title">Engineering Note (Zero-Buffer vs 0.0ms Physical)</string>
+    <string name="note_physics_body">Full Extrapolation predicts future frames strictly from past frames, giving 0 frame buffer delay (unlike Interpolation, which adds +1 full frame / +16–33 ms lag). Physical GPU shader execution still takes ~1–4 ms depending on SoC.</string>
+
+    <string name="state_fg_on">FG: ON</string>
+    <string name="state_fg_off">FG: OFF</string>
+    <string name="mode_full_short">FULL</string>
+    <string name="mode_interp_short">INTERP +1F</string>
+    <string name="view_final">FINAL</string>
+    <string name="view_split">A/B SPLIT</string>
+    <string name="view_flow">FLOW</string>
+    <string name="view_conf">CONF</string>
+
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_back">Back</string>
+    <string name="action_settings">Tuning</string>
+
+    <string name="hint_split_drag">Left: Original • Right: Full Extrapolated (drag divider)</string>
+    <string name="hint_split_video">Left: Original Frame • Right: Full Extrapolated</string>
+    <string name="telemetry_zero_buf">Buffer Delay: 0 Frames (0 ms queue)</string>
+    <string name="telemetry_interp_buf">Buffer Delay: +1 Frame (+%1$.1f ms lag)</string>
+
+    <string name="settings_title">Extrapolation Engine Tuning</string>
+    <string name="lbl_extrap_mode">Extrapolation Mode</string>
+    <string name="lbl_quality_profile">GPU Quality Profile</string>
+    <string name="lbl_kinematic">Motion Prediction Model</string>
+    <string name="lbl_debug_view">Visualizer Mode</string>
+    <string name="lbl_strength">Extrapolation Strength (α): %1$.2f×</string>
+    <string name="lbl_max_alpha">Max Predicted α Clamp: %1$.2f</string>
+    <string name="lbl_search_scale">Motion Search Radius: %1$d×</string>
+    <string name="lbl_flow_scale">Flow Pyramid Resolution: %1$d%%</string>
+    <string name="lbl_hud_guard">Static HUD / Text Guard: %1$d%%</string>
+    <string name="lbl_accel_damp">Quadratic Accel Damping: %1$d%%</string>
+    <string name="lbl_overlay_opacity">Passthrough Overlay Opacity: %1$d%%</string>
+    <string name="lbl_scene_cut">Automatic GPU Scene-Cut Reset</string>
+    <string name="lbl_show_hud">Show Live Telemetry HUD</string>
+    <string name="lbl_target_hz">Target Refresh Rate</string>
+
+    <string name="opt_adaptive_full">Full Adaptive (Zero-Buffer)</string>
+    <string name="opt_fixed_2x">2× Extrapolation</string>
+    <string name="opt_fixed_3x">3× Extrapolation</string>
+    <string name="opt_fixed_4x">4× Extrapolation</string>
+    <string name="opt_compare_interp">Compare: Interpolation (+1F Lag)</string>
+
+    <string name="opt_q_ultra">Ultra-Low Latency (1/8+1/4)</string>
+    <string name="opt_q_balanced">Balanced (3-Level Pyramid)</string>
+    <string name="opt_q_sharp">Sharp Quality (+CAS Sharpen)</string>
+
+    <string name="opt_kin_linear">Linear Velocity</string>
+    <string name="opt_kin_quad">Quadratic Acceleration</string>
+
+    <string name="opt_hz_auto">Auto (Max Hz)</string>
+
+    <string name="btn_reset_defaults">Reset Defaults</string>
+    <string name="toast_saved">Settings saved</string>
+    <string name="toast_overlay_perm">Please enable \"Display over other apps\" permission first.</string>
+    <string name="err_projection_failed">Failed to start screen capture</string>
+    <string name="err_no_video">Unable to open video file</string>
+
+    <string name="notif_channel_name">ExtrapFG Live Engine</string>
+    <string name="notif_channel_desc">Foreground notification for live Frame Extrapolation</string>
+    <string name="notif_title">ExtrapFG Active</string>
+    <string name="notif_text">Full Extrapolation running (0 Frame Buffer Delay)</string>
+</resources>
